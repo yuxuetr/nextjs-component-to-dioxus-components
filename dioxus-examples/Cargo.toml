@@ -1,0 +1,24 @@
+[package]
+name = "commit-dioxus"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dioxus = { version = "0.7.4", features = ["fullstack", "router"] }
+dioxus-ui = { path = "../dioxus-ui" }
+tracing = "0.1"
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio = { version = "1", features = ["full"] }
+
+[features]
+default = []
+server = ["dioxus/server", "dioxus-ui/server"]
+web = ["dioxus/web", "dioxus-ui/web"]
+
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

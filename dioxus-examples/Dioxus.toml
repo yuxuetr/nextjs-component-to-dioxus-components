@@ -1,0 +1,8 @@
+[application]
+name = "commit-dioxus"
+default_platform = "fullstack"
+out_dir = "dist"
+asset_dir = "assets"
+
+[hot_reload]
+watch_path = ["src", "assets"]
